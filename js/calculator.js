@@ -99,9 +99,9 @@ document.addEventListener('DOMContentLoaded', function () {
         ].join('\n');
 
         const encodedMessage = encodeURIComponent(message);
-        $('calcSendWhatsApp').href = 'https://wa.me/79014030785?text=' + encodedMessage;
-        $('calcSendTelegram').href = 'https://t.me/share/url?url=' + encodeURIComponent('https://stylevishivka.ru/calculator.html') + '&text=' + encodedMessage;
-        $('calcSendMax').href = 'https://max.ru/:share?text=' + encodedMessage;
+        $('calcShareWhatsApp').href = 'https://wa.me/79014030785?text=' + encodedMessage;
+        $('calcShareTelegram').href = 'https://t.me/share/url?url=' + encodeURIComponent('https://stylevishivka.ru/calculator.html') + '&text=' + encodedMessage;
+        $('calcShareMax').href = 'https://max.ru/:share?text=' + encodedMessage;
         $('calcCopyMessage').onclick = async function () {
             const status = $('calcCopyStatus');
             try {
