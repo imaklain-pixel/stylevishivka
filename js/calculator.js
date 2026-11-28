@@ -1,76 +1,121 @@
 /* ============================================================
-   calculator.js — калькулятор стоимости
+   calculator.js — предварительный калькулятор машинной вышивки
    ============================================================ */
-
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     'use strict';
+    const $ = id => document.getElementById(id);
+    const tariff = 17;
+    const firstOrderDiscount = 0.20;
+    const minimumOrder = 1000;
+    let mode = 'exact';
 
-    var calcProduct = document.getElementById('calcProduct');
-    if (!calcProduct) return;
+    const exactBtn = $('calcModeExactBtn');
+    const approxBtn = $('calcModeApproxBtn');
+    const exactField = $('calcExactField');
+    const approxFields = $('calcApproxFields');
+    const approxHeightField = $('calcApproxHeightField');
+    const fillField = $('calcFillField');
 
-    function calculatePrice() {
-        var product = document.getElementById('calcProduct').value;
-        var qty = parseInt(document.getElementById('calcQuantity').value, 10);
-        var compl = document.getElementById('calcComplexity').value;
-
-        /* Базовая ориентировочная цена вышивки за изделие */
-        var basePrice = 500;
-        switch (product) {
-            case 'Футболка':        basePrice = 300; break;
-            case 'Худи / Свитшот':  basePrice = 700; break;
-            case 'Кепка':           basePrice = 400; break;
-            case 'Куртка':          basePrice = 1200; break;
-            case 'Сумка / Рюкзак':  basePrice = 900; break;
-            default:                basePrice = 600;
-        }
-
-        /* Отрисовка дизайна — разовая стоимость на заказ */
-        var designCost = 800;
-        var complexityLabel = 'Средняя';
-        switch (compl) {
-            case 'simple':
-                designCost = 600;
-                complexityLabel = 'Простая';
-                break;
-            case 'medium':
-                designCost = 800;
-                complexityLabel = 'Средняя';
-                break;
-            case 'complex':
-                designCost = 1000;
-                complexityLabel = 'Сложная (от 1 000 ₽)';
-                break;
-        }
-
-        /* Скидка за объём вышивки */
-        var discount = 1;
-        if (qty >= 5)   discount = 0.9;
-        if (qty >= 10)  discount = 0.8;
-        if (qty >= 20)  discount = 0.7;
-        if (qty >= 50)  discount = 0.6;
-        if (qty >= 100) discount = 0.5;
-
-        /* Вышивка по тиражу + отрисовка дизайна (один раз) */
-        var embroideryTotal = basePrice * qty * discount;
-        var total = embroideryTotal + designCost;
-
-        total = Math.round(total / 100) * 100;
-
-        document.getElementById('calcResultPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
-        document.getElementById('calcResultProduct').textContent = product;
-        document.getElementById('calcResultQty').textContent = qty;
-        document.getElementById('calcResultComplex').textContent = complexityLabel;
-        document.getElementById('calcResultDesign').textContent = designCost.toLocaleString('ru-RU');
-
-        document.getElementById('calcPlaceholder').style.display = 'none';
-        document.getElementById('calcResultContent').classList.add('active');
+    function setMode(nextMode) {
+        mode = nextMode;
+        const exact = mode === 'exact';
+        exactBtn.classList.toggle('active', exact);
+        approxBtn.classList.toggle('active', !exact);
+        exactBtn.setAttribute('aria-pressed', String(exact));
+        approxBtn.setAttribute('aria-pressed', String(!exact));
+        exactField.hidden = !exact;
+        approxFields.hidden = exact;
+        approxHeightField.hidden = exact;
+        fillField.hidden = exact;
+        calculatePrice();
     }
 
-    document.getElementById('calcProduct').addEventListener('change', calculatePrice);
-    document.getElementById('calcQuantity').addEventListener('change', calculatePrice);
-    document.getElementById('calcComplexity').addEventListener('change', calculatePrice);
+    exactBtn.addEventListener('click', () => setMode('exact'));
+    approxBtn.addEventListener('click', () => setMode('approx'));
 
+    function numberValue(id, fallback = 0) {
+        const value = Number($(id).value);
+        return Number.isFinite(value) && value >= 0 ? value : fallback;
+    }
+    function money(value) {
+        return Math.round(value).toLocaleString('ru-RU') + ' ₽';
+    }
+    function safeText(value) {
+        return String(value).replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+    }
+
+    function calculatePrice() {
+        const product = $('calcProduct').value;
+        const quantity = Math.max(1, Math.floor(numberValue('calcQuantity', 1)));
+        $('calcQuantity').value = quantity;
+        const designSelect = $('calcDesign');
+        const designCost = numberValue('calcDesign', 800);
+        const designLabel = designSelect.selectedOptions[0].dataset.label || designSelect.selectedOptions[0].textContent;
+        let stitchesPerUnit = 0;
+        let methodText = '';
+
+        if (mode === 'exact') {
+            stitchesPerUnit = Math.round(numberValue('calcStitches', 0));
+            methodText = 'По точному количеству стежков';
+        } else {
+            const width = numberValue('calcWidth', 0);
+            const height = numberValue('calcHeight', 0);
+            const fill = numberValue('calcFill', 70);
+            // Оценка: площадь в см² × коэффициент заполнения × 100 стежков.
+            stitchesPerUnit = Math.round(width * height * (fill / 100) * 100);
+            methodText = 'Оценка по размерам ' + width + ' × ' + height + ' см, заполнение ' + fill + '%';
+        }
+
+        const embroideryTotal = (stitchesPerUnit / 1000) * tariff * quantity;
+        const beforeDiscount = Math.max(minimumOrder, embroideryTotal + designCost);
+        const calculatedDiscount = beforeDiscount * firstOrderDiscount;
+        const total = Math.round((beforeDiscount - calculatedDiscount) / 10) * 10;
+        const discountAmount = beforeDiscount - total;
+
+        $('calcResultPrice').textContent = money(total);
+        $('calcResultStitches').textContent = stitchesPerUnit.toLocaleString('ru-RU') + (mode === 'approx' ? ' (примерно)' : '');
+        $('calcResultEmbroidery').textContent = money(embroideryTotal);
+        $('calcResultDesign').textContent = money(designCost) + ' — ' + designLabel;
+        $('calcResultBefore').textContent = money(beforeDiscount);
+        $('calcResultDiscount').textContent = '−' + money(discountAmount);
+        $('calcResultTotal').textContent = money(total);
+        $('calcMinNote').textContent = beforeDiscount === minimumOrder
+            ? 'Применена минимальная стоимость заказа 1 000 ₽ до скидки.'
+            : 'Минимальная стоимость заказа — 1 000 ₽ до применения скидки.';
+
+        const message = [
+            'Здравствуйте! Рассчитал предварительную стоимость вышивки на сайте «Вышивка Стиль».',
+            'Изделие: ' + product,
+            'Количество: ' + quantity + ' шт.',
+            methodText,
+            'Стежков на изделие: ' + stitchesPerUnit.toLocaleString('ru-RU') + (mode === 'approx' ? ' (примерно)' : ''),
+            'Тариф: 17 ₽ за 1000 стежков',
+            'Отрисовка дизайна: ' + designLabel + ' — ' + money(designCost) + ' (один раз)',
+            'Стоимость до скидки: ' + money(beforeDiscount),
+            'Скидка 20% на первый заказ: ' + money(discountAmount),
+            'Предварительная стоимость: ' + money(total),
+            'Расчёт предварительный, окончательную цену согласуем после просмотра макета.',
+            'https://stylevishivka.ru/calculator.html'
+        ].join('\n');
+
+        const encodedMessage = encodeURIComponent(message);
+        $('calcSendWhatsApp').href = 'https://wa.me/79014030785?text=' + encodedMessage;
+        $('calcSendTelegram').href = 'https://t.me/share/url?url=' + encodeURIComponent('https://stylevishivka.ru/calculator.html') + '&text=' + encodedMessage;
+        $('calcSendMax').href = 'https://max.ru/:share?text=' + encodedMessage;
+        $('calcCopyMessage').onclick = async function () {
+            const status = $('calcCopyStatus');
+            try {
+                await navigator.clipboard.writeText(message);
+                status.textContent = 'Текст расчёта скопирован.';
+            } catch (error) {
+                status.textContent = 'Не удалось автоматически скопировать. Откройте мессенджер — текст там подготовлен.';
+            }
+        };
+    }
+
+    ['calcProduct','calcQuantity','calcStitches','calcWidth','calcHeight','calcFill','calcDesign'].forEach(id => {
+        $(id).addEventListener('input', calculatePrice);
+        $(id).addEventListener('change', calculatePrice);
+    });
     calculatePrice();
-
-    console.log('calculator.js loaded');
 });

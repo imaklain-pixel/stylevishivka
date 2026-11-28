@@ -8,7 +8,7 @@
     <meta name="google-site-verification" content="dtfAgkQpcuoJaOgDuVIosgrenSPvHeJ915q-UBKEIPU" />
 
     <title>Калькулятор стоимости заказа — Вышивка Стиль</title>
-    <meta name="description" content="Рассчитайте предварительную стоимость машинной вышивки на одежде, кепках и аксессуарах. Укажите тип изделия, тираж и сложность макета." />
+    <meta name="description" content="Рассчитайте предварительную стоимость машинной вышивки по количеству стежков или размерам. Тариф 17 ₽ за 1000 стежков, скидка 20% на первый заказ." />
     <link rel="canonical" href="https://stylevishivka.ru/calculator.html" />
 
     <meta property="og:title" content="Предварительный калькулятор стоимости вышивки" />
@@ -29,6 +29,29 @@
     <link rel="manifest" href="site.webmanifest" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <meta name="theme-color" content="#8B5CF6" />
+    <style>
+    [hidden]{display:none!important}
+    .calc-mode-buttons{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+    .calc-mode-btn{flex:1;min-width:180px;border:1px solid #dbe2ea;border-radius:12px;padding:12px 14px;background:#f8fafc;color:#334155;font:inherit;font-weight:600;cursor:pointer}
+    .calc-mode-btn.active{background:#eef2ff;border-color:#6366f1;color:#4338ca}
+    .calc-mode-btn:focus-visible,.calc-share-btn:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+    .calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .calc-fields .calc-group{margin-bottom:0}
+    .calc-fields input,.calc-fields select{width:100%;padding:11px 12px;border:1px solid #dbe2ea;border-radius:10px;background:#fff;color:#1e293b;font:inherit}
+    .calc-fields label{display:block;margin-bottom:6px;font-weight:600;color:#334155}
+    .calc-note{font-size:.88rem;color:var(--color-text-secondary);margin:7px 0 0}
+    .calc-result-summary{display:grid;gap:8px;margin-top:12px}
+    .calc-result-summary div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .calc-result-summary strong{color:var(--color-text)}
+    .calc-share-panel{margin:22px auto 0;padding:20px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;max-width:760px}
+    .calc-share-panel h3{margin:0 0 8px}
+    .calc-share-panel p{margin:0 0 14px;color:var(--color-text-secondary)}
+    .calc-share-buttons{display:flex;gap:10px;flex-wrap:wrap}
+    .calc-share-btn{flex:1;min-width:130px;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:10px;padding:12px 14px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer;color:#fff}
+    .calc-share-btn.wa{background:#168b52}.calc-share-btn.tg{background:#2188c7}.calc-share-btn.max{background:#5b45d6}.calc-share-btn.copy{background:#334155}
+    .calc-share-help{font-size:.82rem;margin-top:10px!important}
+    @media(max-width:600px){.calc-fields{grid-template-columns:1fr}.calc-share-buttons{display:grid;grid-template-columns:1fr 1fr}.calc-share-btn{min-width:0}}
+    </style>
 </head>
 <body data-page="calculator">
 
@@ -104,59 +127,92 @@
             <h1 class="page-title"><span class="highlight">Калькулятор</span> стоимости</h1>
             <p class="page-subtitle">Выберите параметры заказа, чтобы получить предварительную оценку стоимости вышивки.</p>
 
-            <!-- ===== ОСНОВНОЙ КАЛЬКУЛЯТОР ===== -->
-            <div class="calculator-wrap">
-                <h3>📋 Параметры заказа</h3>
-                <p class="calc-subtitle">Измените любой параметр — цена пересчитается мгновенно</p>
-                <div class="calc-grid">
-                    <div>
-                        <div class="calc-group"><label>👕 Тип изделия</label>
-                            <select id="calcProduct">
-                                <option value="Футболка">Футболка</option>
-                                <option value="Худи / Свитшот" selected>Худи / Свитшот</option>
-                                <option value="Кепка">Кепка</option>
-                                <option value="Куртка">Куртка</option>
-                                <option value="Сумка / Рюкзак">Сумка / Рюкзак</option>
-                                <option value="Другое">Другое</option>
-                            </select>
-                        </div>
-                        <div class="calc-group"><label>📦 Количество</label>
-                            <select id="calcQuantity">
-                                <option value="1">1 шт</option><option value="2">2 шт</option><option value="3">3 шт</option>
-                                <option value="5">5 шт</option><option value="10" selected>10 шт</option>
-                                <option value="20">20 шт</option><option value="50">50 шт</option><option value="100">100+ шт</option>
-                            </select>
-                        </div>
-                        <div class="calc-group"><label>🎨 Сложность дизайна</label>
-                            <select id="calcComplexity">
-                                <option value="simple">Простая (текст, логотип)</option>
-                                <option value="medium" selected>Средняя (рисунок с деталями)</option>
-                                <option value="complex">Сложная (много мелких деталей, от 1 000 ₽)</option>
-                            </select>
-                        </div>
+            <!-- ===== КАЛЬКУЛЯТОР ВЫШИВКИ ===== -->
+            <div class="calculator-wrap" id="embroiderCalculator">
+                <h3>📋 Предварительный расчёт заказа</h3>
+                <p class="calc-subtitle">Тариф фиксированный: <strong>17 ₽ за 1000 стежков</strong>. Первый заказ — скидка 20%.</p>
+                <div class="calc-mode-buttons" role="group" aria-label="Способ расчёта">
+                    <button type="button" class="calc-mode-btn active" id="calcModeExactBtn" aria-pressed="true">📊 Точный — по стежкам</button>
+                    <button type="button" class="calc-mode-btn" id="calcModeApproxBtn" aria-pressed="false">📐 Примерный — по размерам</button>
+                </div>
+
+                <div class="calc-fields">
+                    <div class="calc-group">
+                        <label for="calcProduct">👕 Что вышиваем</label>
+                        <select id="calcProduct">
+                            <option>Футболка</option><option selected>Худи / свитшот</option><option>Кепка</option>
+                            <option>Куртка</option><option>Сумка / рюкзак</option><option>Нашивка / шеврон</option><option>Другое</option>
+                        </select>
                     </div>
-                    <div class="calc-result-box" id="calcResultBox">
-                        <div class="result-placeholder" id="calcPlaceholder">
-                            <span class="big-icon">🧵</span>
-                            <p style="font-size:1.1rem;font-weight:600;color:var(--color-text);">Выберите параметры</p>
-                            <p style="font-size:0.85rem;color:var(--color-text-secondary);">Стоимость пересчитается автоматически</p>
-                        </div>
-                        <div class="result-content" id="calcResultContent">
-                            <div class="result-price" id="calcResultPrice">0 ₽</div>
-                            <div class="result-label">ориентировочная стоимость</div>
-                            <div class="result-details" id="calcResultDetails">
-                                <div>👕 <span id="calcResultProduct">Худи</span></div>
-                                <div>📦 <span id="calcResultQty">10</span> шт</div>
-                                <div>🎨 Сложность: <span id="calcResultComplex">Средняя</span></div>
-                                <div>🖌️ Отрисовка дизайна: <span id="calcResultDesign">800</span> ₽</div>
-                            </div>
-                            <button class="btn btn-sm btn-gold" onclick="openModal('order')" style="max-width:100%; margin-top:var(--space-md);">🚀 Заказать</button>
-                        </div>
+                    <div class="calc-group">
+                        <label for="calcQuantity">📦 Количество изделий</label>
+                        <input type="number" id="calcQuantity" value="10" min="1" max="10000" step="1" inputmode="numeric">
                     </div>
+                    <div class="calc-group" id="calcExactField">
+                        <label for="calcStitches">Количество стежков на 1 изделие</label>
+                        <input type="number" id="calcStitches" value="33000" min="0" max="10000000" step="100" inputmode="numeric">
+                        <p class="calc-note">Укажите число стежков из вышивальной программы.</p>
+                    </div>
+                    <div class="calc-group" id="calcApproxFields" hidden>
+                        <label for="calcWidth">Ширина вышивки (см)</label>
+                        <input type="number" id="calcWidth" value="10" min="0" max="200" step="0.1" inputmode="decimal">
+                    </div>
+                    <div class="calc-group" id="calcApproxHeightField" hidden>
+                        <label for="calcHeight">Высота вышивки (см)</label>
+                        <input type="number" id="calcHeight" value="10" min="0" max="200" step="0.1" inputmode="decimal">
+                    </div>
+                    <div class="calc-group" id="calcFillField" hidden>
+                        <label for="calcFill">Тип рисунка / заполнение</label>
+                        <select id="calcFill">
+                            <option value="30">30% — текст и тонкие линии</option>
+                            <option value="50">50% — логотип, умеренная заливка</option>
+                            <option value="70" selected>70% — плотный рисунок / портрет</option>
+                            <option value="100">100% — плотный шеврон / нашивка</option>
+                        </select>
+                        <p class="calc-note">Количество стежков оценивается по площади и заполнению.</p>
+                    </div>
+                    <div class="calc-group">
+                        <label for="calcDesign">🎨 Отрисовка дизайна (разово)</label>
+                        <select id="calcDesign">
+                            <option value="600" data-label="Простая">Простая — 600 ₽</option>
+                            <option value="800" data-label="Средняя" selected>Средняя — 800 ₽</option>
+                            <option value="1000" data-label="Сложная (от 1 000 ₽)">Сложная — от 1 000 ₽</option>
+                        </select>
+                        <p class="calc-note">Если готовый файл уже подготовлен для вышивки, уточним необходимость отрисовки.</p>
+                    </div>
+                </div>
+
+                <div class="calc-result-box" style="margin-top:20px;">
+                    <div class="result-content active">
+                        <div class="result-price" id="calcResultPrice">0 ₽</div>
+                        <div class="result-label">предварительная стоимость со скидкой 20% на первый заказ</div>
+                        <div class="calc-result-summary">
+                            <div><span>Стежков на изделие</span><strong id="calcResultStitches">—</strong></div>
+                            <div><span>Стоимость вышивки</span><strong id="calcResultEmbroidery">—</strong></div>
+                            <div><span>Отрисовка дизайна (разово)</span><strong id="calcResultDesign">—</strong></div>
+                            <div><span>Цена до скидки</span><strong id="calcResultBefore">—</strong></div>
+                            <div><span>Скидка первого заказа 20%</span><strong id="calcResultDiscount">—</strong></div>
+                            <div><span>Итого</span><strong id="calcResultTotal">—</strong></div>
+                        </div>
+                        <p class="calc-note" id="calcMinNote">Минимальная стоимость заказа — 1 000 ₽ до применения скидки.</p>
+                    </div>
+                </div>
+
+                <div class="calc-share-panel" id="calcSharePanel">
+                    <h3>📩 Отправить расчёт</h3>
+                    <p>Нажмите на мессенджер — текст с параметрами и предварительной стоимостью будет подготовлен автоматически.</p>
+                    <div class="calc-share-buttons">
+                        <a class="calc-share-btn wa" id="calcSendWhatsApp" href="https://wa.me/79014030785" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a class="calc-share-btn tg" id="calcSendTelegram" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer">Telegram</a>
+                        <a class="calc-share-btn max" id="calcSendMax" href="https://max.ru/:share" target="_blank" rel="noopener noreferrer">MAX</a>
+                        <button class="calc-share-btn copy" id="calcCopyMessage" type="button">Скопировать текст</button>
+                    </div>
+                    <p class="calc-share-help">В мессенджере останется проверить сообщение и нажать «Отправить». Telegram и MAX предложат выбрать чат.</p>
+                    <p class="calc-note" id="calcCopyStatus" aria-live="polite"></p>
                 </div>
             </div>
 
-            <p class="calc-disclaimer" style="max-width:760px;margin:var(--space-lg) auto 0;text-align:center;color:var(--color-text-secondary);font-size:0.9rem;">Отрисовка дизайна оплачивается отдельно и включается в расчёт один раз на заказ: простой — 600 ₽, средней сложности — 800 ₽, сложный — от 1 000 ₽. Стоимость вышивки предварительная и зависит от размера, плотности, материала и расположения. Итоговую цену согласуем после просмотра макета.</p>
+            <p class="calc-disclaimer" style="max-width:760px;margin:var(--space-lg) auto 0;text-align:center;color:var(--color-text-secondary);font-size:0.9rem;">Расчёт предварительный. Тариф — 17 ₽ за 1000 стежков. Отрисовка дизайна оплачивается один раз: простая — 600 ₽, средняя — 800 ₽, сложная — от 1 000 ₽. Скидка 20% действует на первый заказ. Минимальная стоимость заказа до скидки — 1 000 ₽. Итог уточняется после просмотра макета, размера, плотности и материала.</p>
 
             <!-- Преимущества -->
             <div class="calculator-benefits">
