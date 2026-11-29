@@ -311,6 +311,39 @@ img { max-width: 100%; display: block; }
 .call-label { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .call-label small { color: #f7e9c8; font-size: 0.82rem; font-weight: 600; }
 
+/* Fix call button layout in the homepage action row */
+.btn-call {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+    padding: 11px 20px;
+    gap: 10px;
+    white-space: nowrap;
+}
+.call-label {
+    min-width: 0;
+    line-height: 1.25;
+}
+.call-label small {
+    display: block;
+    white-space: nowrap;
+    font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+}
+@media (min-width: 600px) {
+    .hero-actions {
+        max-width: 900px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+@media (max-width: 599px) {
+    .btn-call {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
 .btn-gold:hover {
     box-shadow: 0 8px 40px rgba(245, 158, 11, 0.35);
     border: none;
