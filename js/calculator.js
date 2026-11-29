@@ -100,17 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const encodedMessage = encodeURIComponent(message);
         $('calcShareWhatsApp').href = 'https://wa.me/79014030785?text=' + encodedMessage;
-        $('calcShareTelegram').href = 'https://t.me/vishivkastyle?text=' + encodedMessage;
         $('calcShareMax').href = 'https://max.ru/u/f9LHodD0cOKsi7zmR9kcsDnLlU6m4bi_GS9SKMgE-rLGQtfIxcBO5mnoQBs';
-        $('calcShareMax').onclick = async function () {
-            const status = $('calcCopyStatus');
-            try {
-                await navigator.clipboard.writeText(message);
-                status.textContent = 'Текст расчёта скопирован. В чате MAX вставьте его и нажмите «Отправить».';
-            } catch (error) {
-                status.textContent = 'Открылся ваш чат MAX. Скопируйте расчёт кнопкой «Скопировать текст», затем вставьте и отправьте.';
-            }
-        };
         $('calcCopyMessage').onclick = async function () {
             const status = $('calcCopyStatus');
             try {
