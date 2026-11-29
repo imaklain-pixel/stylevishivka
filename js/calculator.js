@@ -82,34 +82,6 @@ document.addEventListener('DOMContentLoaded', function () {
         $('calcMinNote').textContent = beforeDiscount === minimumOrder
             ? 'Применена минимальная стоимость заказа 1 000 ₽ до скидки.'
             : 'Минимальная стоимость заказа — 1 000 ₽ до применения скидки.';
-
-        const message = [
-            'Здравствуйте! Рассчитал предварительную стоимость вышивки на сайте «Вышивка Стиль».',
-            'Изделие: ' + product,
-            'Количество: ' + quantity + ' шт.',
-            methodText,
-            'Стежков на изделие: ' + stitchesPerUnit.toLocaleString('ru-RU') + (mode === 'approx' ? ' (примерно)' : ''),
-            'Тариф: 17 ₽ за 1000 стежков',
-            'Отрисовка дизайна: ' + designLabel + ' — ' + money(designCost) + ' (один раз)',
-            'Стоимость до скидки: ' + money(beforeDiscount),
-            'Скидка 20% на первый заказ: ' + money(discountAmount),
-            'Предварительная стоимость: ' + money(total),
-            'Расчёт предварительный, окончательную цену согласуем после просмотра макета.',
-            'https://stylevishivka.ru/calculator.html'
-        ].join('\n');
-
-        const encodedMessage = encodeURIComponent(message);
-        $('calcShareWhatsApp').href = 'https://wa.me/79014030785?text=' + encodedMessage;
-        $('calcShareMax').href = 'https://max.ru/u/f9LHodD0cOKsi7zmR9kcsDnLlU6m4bi_GS9SKMgE-rLGQtfIxcBO5mnoQBs';
-        $('calcCopyMessage').onclick = async function () {
-            const status = $('calcCopyStatus');
-            try {
-                await navigator.clipboard.writeText(message);
-                status.textContent = 'Текст расчёта скопирован.';
-            } catch (error) {
-                status.textContent = 'Не удалось автоматически скопировать. Откройте мессенджер — текст там подготовлен.';
-            }
-        };
     }
 
     ['calcProduct','calcQuantity','calcStitches','calcWidth','calcHeight','calcFill','calcDesign'].forEach(id => {
