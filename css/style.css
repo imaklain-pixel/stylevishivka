@@ -2061,3 +2061,15 @@ main,
     .what-i-create .section-title { font-size: 1.15rem; }
     .what-i-create-links a { font-size: .9rem; }
 }
+
+.what-i-create-links .what-price {
+    margin-left: auto;
+    color: #98702f;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.what-i-create-links .what-arrow { margin-left: 2px; }
+@media (max-width: 520px) {
+    .what-i-create-links .what-price { font-size: .76rem; }
+}
