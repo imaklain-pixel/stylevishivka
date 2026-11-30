@@ -1917,7 +1917,7 @@ main,
 /* ===== FOUNDER PROFILE / WHY CHOOSE US ===== */
 .about-master {
     display: grid;
-    grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.5fr);
     gap: clamp(24px, 4vw, 52px);
     align-items: center;
     margin: clamp(36px, 6vw, 72px) 0;
@@ -1929,7 +1929,7 @@ main,
 }
 .about-master-photo {
     width: 100%;
-    max-width: 390px;
+    max-width: 470px;
     justify-self: center;
     overflow: hidden;
     border-radius: var(--radius-md);
@@ -1941,8 +1941,8 @@ main,
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    aspect-ratio: auto;
+    object-fit: contain;
 }
 .about-master-content { min-width: 0; }
 .about-master-eyebrow {
@@ -2000,12 +2000,12 @@ main,
 }
 @media (max-width: 760px) {
     .about-master { grid-template-columns: minmax(0, 1fr); }
-    .about-master-photo { max-width: 300px; }
+     .about-master-photo { max-width: 380px; }
     .about-master .section-title { text-align: center; }
     .about-master-eyebrow { display: block; text-align: center; }
 }
 @media (max-width: 520px) {
     .about-master-benefits { grid-template-columns: minmax(0, 1fr); }
-    .about-master-actions { flex-direction: column; }
-    .about-master-actions .btn { width: 100%; text-align: center; }
+     .about-master-actions { justify-content: flex-start; }
+    .about-master-actions .btn { width: auto; max-width: 100%; }
 }
