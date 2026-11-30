@@ -2009,3 +2009,55 @@ main,
      .about-master-actions { justify-content: flex-start; }
     .about-master-actions .btn { width: auto; max-width: 100%; }
 }
+
+
+/* Compact clickable service links on homepage */
+.what-i-create {
+    max-width: 620px;
+    margin: 30px auto 38px;
+    padding: 18px 22px;
+    border: 1px solid rgba(198, 155, 74, .25);
+    border-radius: var(--radius-md);
+    background: rgba(250, 244, 232, .55);
+}
+.what-i-create .section-title {
+    margin: 0 0 12px;
+    text-align: left;
+    font-size: 1.25rem;
+}
+.what-i-create-links {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.what-i-create-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--color-text);
+    font-size: .94rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.what-i-create-links a:hover,
+.what-i-create-links a:focus-visible {
+    color: #8d6423;
+    background: rgba(198, 155, 74, .13);
+    transform: translateX(3px);
+    outline: none;
+}
+.what-i-create-links a > span:first-child { font-size: 1.1rem; }
+.what-i-create-links .what-arrow {
+    margin-left: auto;
+    color: #a77a31;
+    font-size: 1.1rem;
+}
+@media (max-width: 520px) {
+    .what-i-create { margin: 22px auto 28px; padding: 14px; }
+    .what-i-create .section-title { font-size: 1.15rem; }
+    .what-i-create-links a { font-size: .9rem; }
+}
