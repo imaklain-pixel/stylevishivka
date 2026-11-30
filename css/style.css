@@ -732,6 +732,8 @@ img { max-width: 100%; display: block; }
 @media (min-width: 600px) { .services-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .services-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
+.service-card[id] { scroll-margin-top: 110px; }
+
 .service-card {
     background: rgba(255, 255, 255, 0.5);
     backdrop-filter: var(--blur-bg);
