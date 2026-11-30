@@ -106,7 +106,7 @@
             <p class="section-subtitle" style="max-width:860px; margin:0 auto var(--space-xl); text-align:center;">Выполняю машинную вышивку на одежде и изделиях заказчика, изготавливаю вышитые шевроны и нашивки. Помогаю подготовить макет и подобрать параметры вышивки. Стоимость зависит от размера, сложности дизайна и тиража. Посмотрите <a href="portfolio.html">примеры готовых работ</a> или воспользуйтесь <a href="calculator.html">калькулятором стоимости</a>.</p>
 
             <div class="services-grid">
-                <div class="service-card animate-on-scroll" onclick="openModal('order')">
+                <div class="service-card animate-on-scroll" id="patches" onclick="openModal('order')">
                     <span class="service-tag basic">БАЗОВЫЙ</span>
                     <span class="service-icon">🛡️</span>
                     <h4>Изготовление шевронов и нашивок</h4>
@@ -121,7 +121,7 @@
                     <button class="btn btn-sm btn-primary-solid" onclick="event.stopPropagation(); openModal('order')">Заказать</button>
                 </div>
 
-                <div class="service-card animate-on-scroll" onclick="openModal('order')">
+                <div class="service-card animate-on-scroll" id="clothing" onclick="openModal('order')">
                     <span class="service-tag medium">ПРОДВИНУТЫЙ</span>
                     <span class="service-icon">👕</span>
                     <h4>Вышивка логотипов на одежде</h4>
@@ -136,7 +136,7 @@
                     <button class="btn btn-sm btn-primary-solid" onclick="event.stopPropagation(); openModal('order')">Заказать</button>
                 </div>
 
-                <div class="service-card animate-on-scroll" onclick="openModal('order')">
+                <div class="service-card animate-on-scroll" id="detailed" onclick="openModal('order')">
                     <span class="service-tag premium">ИНДИВИДУАЛЬНО</span>
                     <span class="service-icon">💎</span>
                     <h4>Сложные и детализированные заказы</h4>
@@ -157,11 +157,11 @@
                 <section aria-labelledby="service-details-title" style="margin-top:var(--space-2xl);">
                 <h2 class="section-title" id="service-details-title">Какие заказы по вышивке выполняю</h2>
                 <div style="max-width:900px; margin:0 auto;">
-                    <h3 id="patches">Шевроны, патчи и нашивки на заказ</h3>
+                    <h3>Шевроны, патчи и нашивки на заказ</h3>
                     <p>Изготавливаю вышитые нашивки и шевроны для одежды, формы, униформы и аксессуаров. Можно заказать единичное изделие или тираж. Форма, размер, цветовая гамма и способ крепления согласуются до начала работы.</p>
-                    <h3 id="clothing">Логотипы и надписи на одежде</h3>
+                    <h3>Логотипы и надписи на одежде</h3>
                     <p>Выполняю машинную вышивку логотипов и надписей на предоставленных заказчиком изделиях. Перед запуском проверяю макет и подбираю параметры вышивки с учётом ткани и размера изображения. Это решение подходит для корпоративной одежды, мерча, формы сотрудников и подарочных изделий.</p>
-                    <h3 id="detailed">Сложные и детализированные заказы</h3>
+                    <h3>Сложные и детализированные заказы</h3>
                     <p>Для макетов с мелкими элементами, тонкими линиями и большим количеством деталей сначала оцениваю изображение и возможность качественно перенести его в вышивку. При необходимости обсуждаем упрощение отдельных элементов и подбор нитей. Итоговые параметры и стоимость согласую до начала работы.</p>
                     <h3 id="caps">Вышивка на кепках и головных уборах</h3>
                     <p>Выполняю вышивку на кепках и других головных уборах. Возможность размещения, размер изображения и расположение вышивки оцениваю с учётом конструкции конкретного изделия и присланного макета. Перед работой согласуем вариант исполнения и стоимость.</p>
