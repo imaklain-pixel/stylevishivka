@@ -21,6 +21,13 @@
     </style>
 </head>
 <body>
+    <div class="cookie-banner" id="cookieBanner">
+        <p>🍪 Для статистики посещений используется Яндекс.Метрика. Счётчик загружается только после вашего согласия. <a href="legal.html#privacy" style="color: var(--color-primary);">Подробнее</a>.</p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn accept" onclick="acceptCookies()">Принять</button>
+            <button class="cookie-btn reject" onclick="rejectCookies()">Отказаться</button>
+        </div>
+    </div>
     <main class="page active">
         <div class="container yandex-reviews-page">
             <header class="yandex-reviews-head">
@@ -49,5 +56,6 @@
             </div>
         </div>
     </main>
+    <script src="js/main.js"></script>
 </body>
 </html>
