@@ -1912,3 +1912,100 @@ main,
         overflow-wrap: anywhere;
     }
 }
+
+
+/* ===== FOUNDER PROFILE / WHY CHOOSE US ===== */
+.about-master {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.5fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+    margin: clamp(36px, 6vw, 72px) 0;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid rgba(198, 155, 74, 0.28);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(250,244,232,.88));
+    box-shadow: 0 16px 42px rgba(34, 27, 16, 0.08);
+}
+.about-master-photo {
+    width: 100%;
+    max-width: 390px;
+    justify-self: center;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 3px solid rgba(198, 155, 74, 0.62);
+    box-shadow: 0 12px 30px rgba(35, 25, 10, 0.16);
+    background: #d7a94e;
+}
+.about-master-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+.about-master-content { min-width: 0; }
+.about-master-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #9b712c;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+.about-master .section-title {
+    margin: 0 0 16px;
+    text-align: left;
+}
+.about-master-intro,
+.about-master-copy {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+.about-master-intro strong { color: var(--color-text); }
+.about-master-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+}
+.about-master-benefits li {
+    position: relative;
+    min-width: 0;
+    padding-left: 25px;
+}
+.about-master-benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #b18435;
+    font-weight: 900;
+}
+.about-master-benefits strong,
+.about-master-benefits span { display: block; }
+.about-master-benefits strong { margin-bottom: 3px; color: var(--color-text); }
+.about-master-benefits span {
+    color: var(--color-text-secondary);
+    font-size: .9rem;
+    line-height: 1.5;
+}
+.about-master-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+@media (max-width: 760px) {
+    .about-master { grid-template-columns: minmax(0, 1fr); }
+    .about-master-photo { max-width: 300px; }
+    .about-master .section-title { text-align: center; }
+    .about-master-eyebrow { display: block; text-align: center; }
+}
+@media (max-width: 520px) {
+    .about-master-benefits { grid-template-columns: minmax(0, 1fr); }
+    .about-master-actions { flex-direction: column; }
+    .about-master-actions .btn { width: 100%; text-align: center; }
+}
