@@ -21,13 +21,13 @@
     </style>
 </head>
 <body>
-    <div class="cookie-banner" id="cookieBanner">
-        <p>Используя сайт, вы соглашаетесь на обработку cookies и данных согласно <a href="legal.html#privacy" style="color: var(--color-primary);">Политике конфиденциальности</a>. <a href="legal.html#privacy" style="color: var(--color-primary);">Подробнее</a>.</p>
-        <div class="cookie-buttons">
-            <button class="cookie-btn accept" onclick="acceptCookies()">Принять</button>
-            <button class="cookie-btn reject" onclick="rejectCookies()">Отказаться</button>
-        </div>
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Настройки файлов cookie">
+    <p>На сайте используются технические cookie и аналитика для понимания посещаемости. Яндекс.Метрика запускается только после вашего согласия. <a href="cookies.html" style="color:var(--color-primary);">Как используются cookie</a>.</p>
+    <div class="cookie-buttons">
+        <button type="button" class="cookie-btn accept" onclick="acceptCookies()">Разрешить аналитику</button>
+        <button type="button" class="cookie-btn reject" onclick="rejectCookies()">Только необходимые</button>
     </div>
+</div>
     <main class="page active">
         <div class="container yandex-reviews-page">
             <header class="yandex-reviews-head">
