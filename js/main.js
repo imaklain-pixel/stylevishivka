@@ -110,6 +110,20 @@ document.addEventListener('DOMContentLoaded', function() {
         if (cookieBanner) cookieBanner.classList.remove('active');
     };
 
+
+    window.manageCookiePreferences = function() {
+        cookieChoice = null;
+        localStorage.removeItem('cookieConsent');
+        localStorage.removeItem('cookiesAccepted');
+        localStorage.removeItem('cookiesRejected');
+        if (cookieBanner) {
+            cookieBanner.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            window.location.href = 'index.html';
+        }
+    };
+
     /* ===== ШАПКА: скролл ===== */
     var header = document.getElementById('header');
     if (header) {
