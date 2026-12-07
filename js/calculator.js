@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
     'use strict';
     const $ = id => document.getElementById(id);
     const tariff = 17;
-    const firstOrderDiscount = 0.20;
     const minimumOrder = 1000;
     let mode = 'exact';
 
@@ -67,21 +66,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const embroideryTotal = (stitchesPerUnit / 1000) * tariff * quantity;
-        const beforeDiscount = Math.max(minimumOrder, embroideryTotal + designCost);
-        const calculatedDiscount = beforeDiscount * firstOrderDiscount;
-        const total = Math.round((beforeDiscount - calculatedDiscount) / 10) * 10;
-        const discountAmount = beforeDiscount - total;
+        const total = Math.max(minimumOrder, Math.round((embroideryTotal + designCost) / 10) * 10);
 
         $('calcResultPrice').textContent = money(total);
         $('calcResultStitches').textContent = stitchesPerUnit.toLocaleString('ru-RU') + (mode === 'approx' ? ' (примерно)' : '');
         $('calcResultEmbroidery').textContent = money(embroideryTotal);
         $('calcResultDesign').textContent = money(designCost) + ' — ' + designLabel;
-        $('calcResultBefore').textContent = money(beforeDiscount);
-        $('calcResultDiscount').textContent = '−' + money(discountAmount);
         $('calcResultTotal').textContent = money(total);
-        $('calcMinNote').textContent = beforeDiscount === minimumOrder
-            ? 'Применена минимальная стоимость заказа 1 000 ₽ до скидки.'
-            : 'Минимальная стоимость заказа — 1 000 ₽ до применения скидки.';
+        $('calcMinNote').textContent = total === minimumOrder
+            ? 'Применена минимальная стоимость заказа 1 000 ₽.'
+            : 'Минимальная стоимость заказа — 1 000 ₽.';
     }
 
     ['calcProduct','calcQuantity','calcStitches','calcWidth','calcHeight','calcFill','calcDesign'].forEach(id => {
