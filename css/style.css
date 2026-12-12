@@ -34,7 +34,8 @@
 html { scroll-behavior: smooth; }
 body {
     font-family: var(--font-family);
-    background: var(--color-bg);
+    background: linear-gradient(180deg, #49BCEB 0%, #A9E4FA 38%, #FFFFFF 100%);
+    background-attachment: fixed;
     color: var(--color-text);
     line-height: 1.6;
     min-height: 100vh;
