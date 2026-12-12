@@ -1,9 +1,9 @@
 /* ===== ПЕРЕМЕННЫЕ ===== */
 :root {
-    --color-primary: #09318D;
-    --color-primary-light: #4168B5;
-    --color-primary-dark: #06266F;
-    --color-secondary: #1748B8;
+    --color-primary: #49BCEB;
+    --color-primary-light: #83D5F5;
+    --color-primary-dark: #168BC5;
+    --color-secondary: #269FD8;
     --color-accent: #F59ACC;
     --color-gold: #F59ACC;
     --color-bg: #FFFFFF;
@@ -405,10 +405,7 @@ img { max-width: 100%; display: block; }
 
 /* ===== HERO ===== */
 .hero {
-    background: radial-gradient(ellipse at 20% 40%, rgba(9, 49, 141, 0.08) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 60%, rgba(23, 72, 184, 0.08) 0%, transparent 60%),
-                radial-gradient(ellipse at 50% 100%, rgba(245, 154, 204, 0.08) 0%, transparent 50%),
-                var(--color-bg);
+    background: linear-gradient(180deg, #49BCEB 0%, #A9E4FA 48%, #FFFFFF 100%);
     border-radius: var(--radius-xl);
     padding: var(--space-3xl) var(--space-lg);
     margin-bottom: var(--space-xl);
@@ -2088,3 +2085,32 @@ main,
 .call-icon{color:#09318D;background:#fff;border-color:#F59ACC;box-shadow:none}
 .card,.quality-step,.stats{box-shadow:none;border-color:rgba(9,49,141,.12)}
 .what-i-create-links a:hover,.what-i-create-links a:focus-visible{color:#09318D;background:rgba(245,154,204,.16)}
+
+
+/* ===== ОБНОВЛЁННАЯ ПАЛИТРА ГЛАВНОЙ: НЕБЕСНО-ГОЛУБОЙ, БЕЛЫЙ, НЕЖНО-РОЗОВЫЙ ===== */
+.btn,
+.btn-secondary,
+.btn-primary-solid,
+.btn-gold,
+.btn-call,
+.form-submit {
+    background: linear-gradient(135deg, #F8B5D9 0%, #F59ACC 100%);
+    color: #173B67 !important;
+    border: 1px solid rgba(245, 154, 204, 0.65);
+    box-shadow: 0 4px 16px rgba(245, 154, 204, 0.18);
+}
+.btn:hover,
+.btn-secondary:hover,
+.btn-primary-solid:hover,
+.btn-gold:hover,
+.btn-call:hover,
+.form-submit:hover {
+    background: linear-gradient(135deg, #F59ACC 0%, #EE86BE 100%);
+    color: #173B67 !important;
+    border-color: #EE86BE;
+}
+.btn::before { display: none; }
+.call-icon {
+    color: #168BC5;
+    background: linear-gradient(145deg, #FFFFFF, #FCE1EF);
+}
