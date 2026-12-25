@@ -4,7 +4,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     'use strict';
     const $ = id => document.getElementById(id);
-    const tariff = 17;
+    const tariff = 13;
     const minimumOrder = 1000;
     let mode = 'exact';
 
