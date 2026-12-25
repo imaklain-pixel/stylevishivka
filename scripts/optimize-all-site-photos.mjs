@@ -1,5 +1,5 @@
-// Batch optimization: retain original dimensions and file formats.
-// This script runs from the dedicated assets/optimization branch, never from main.
+// Aggressive photo compression pass: aim for at least 50% size reduction where practical.
+// Keep original dimensions, file names, formats, and transparency. Never touch the main branch.
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -21,31 +21,47 @@ let beforeTotal = 0;
 let afterTotal = 0;
 let optimized = 0;
 let unchanged = 0;
+let targetReached = 0;
 
 for (const file of files) {
   const original = await fs.readFile(file);
   beforeTotal += original.length;
   const ext = path.extname(file).toLowerCase();
-  let pipeline = sharp(original, { failOn: "error" }).keepMetadata();
+  let best = original;
 
   if (ext === ".jpg" || ext === ".jpeg") {
-    pipeline = pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true, chromaSubsampling: "4:4:4" });
+    for (const quality of [75, 65, 55, 45]) {
+      const candidate = await sharp(original, { failOn: "error" })
+        .jpeg({ quality, mozjpeg: true, progressive: true, chromaSubsampling: "4:2:0" })
+        .toBuffer();
+      if (candidate.length < best.length) best = candidate;
+      if (candidate.length <= original.length * 0.5) break;
+    }
   } else if (ext === ".webp") {
-    pipeline = pipeline.webp({ quality: 80, effort: 6, smartSubsample: true });
+    for (const quality of [70, 60, 50, 40]) {
+      const candidate = await sharp(original, { failOn: "error" })
+        .webp({ quality, effort: 6, smartSubsample: true })
+        .toBuffer();
+      if (candidate.length < best.length) best = candidate;
+      if (candidate.length <= original.length * 0.5) break;
+    }
   } else {
-    pipeline = pipeline.png({ compressionLevel: 9, adaptiveFiltering: true, palette: false });
+    // PNG is kept lossless to protect transparency, logos, and fine embroidery detail.
+    best = await sharp(original, { failOn: "error" })
+      .png({ compressionLevel: 9, adaptiveFiltering: true, palette: false })
+      .toBuffer();
   }
 
-  const result = await pipeline.toBuffer();
-  if (result.length < original.length) {
-    await fs.writeFile(file, result);
-    afterTotal += result.length;
+  if (best.length < original.length) {
+    await fs.writeFile(file, best);
+    afterTotal += best.length;
     optimized++;
-    console.log(`OPTIMIZED ${file}: ${original.length} -> ${result.length} bytes`);
+    if (best.length <= original.length * 0.5) targetReached++;
+    console.log(`OPTIMIZED ${file}: ${original.length} -> ${best.length} bytes (${(100 * (1 - best.length / original.length)).toFixed(1)}% smaller)`);
   } else {
     afterTotal += original.length;
     unchanged++;
-    console.log(`UNCHANGED ${file}: no safe size reduction`);
+    console.log(`UNCHANGED ${file}: no smaller safe output`);
   }
 }
 
@@ -55,6 +71,7 @@ console.log(JSON.stringify({
   files: files.length,
   optimized,
   unchanged,
+  filesAtLeast50PercentSmaller: targetReached,
   beforeBytes: beforeTotal,
   afterBytes: afterTotal,
   savedBytes: saved,
