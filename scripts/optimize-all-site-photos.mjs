@@ -28,9 +28,9 @@ for (const file of files) {
   let pipeline = sharp(original, { failOn: "error" }).keepMetadata();
 
   if (ext === ".jpg" || ext === ".jpeg") {
-    pipeline = pipeline.jpeg({ quality: 88, mozjpeg: true, progressive: true, chromaSubsampling: "4:2:0" });
+    pipeline = pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true, chromaSubsampling: "4:4:4" });
   } else if (ext === ".webp") {
-    pipeline = pipeline.webp({ quality: 88, effort: 6, smartSubsample: true });
+    pipeline = pipeline.webp({ quality: 80, effort: 6, smartSubsample: true });
   } else {
     pipeline = pipeline.png({ compressionLevel: 9, adaptiveFiltering: true, palette: false });
   }
