@@ -1,3 +1,4 @@
+// Batch optimization: retain original dimensions and file formats.
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
