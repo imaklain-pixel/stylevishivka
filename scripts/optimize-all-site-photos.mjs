@@ -1,4 +1,5 @@
 // Batch optimization: retain original dimensions and file formats.
+// This script runs from the dedicated assets/optimization branch, never from main.
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
