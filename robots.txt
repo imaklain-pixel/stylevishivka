@@ -1,18 +1,13 @@
-# ============================================
 # robots.txt — Вышивка Стиль
 # https://stylevishivka.ru/
-# ============================================
 
 User-agent: *
-Allow: /
-
-# ===== ЗАКРЫВАЕМ ОТ ИНДЕКСАЦИИ =====
-# (у нас пока нет таких разделов, но на будущее)
 Disallow: /admin/
 Disallow: /private/
-Disallow: /*.json$
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content
+Sitemap: https://stylevishivka.ru/sitemap.xml
 
-# ===== ПЛОХИЕ БОТЫ =====
+# Боты, которым запрещён обход сайта
 User-agent: AhrefsBot
 Disallow: /
 
@@ -30,22 +25,3 @@ Disallow: /
 
 User-agent: PetalBot
 Disallow: /
-
-# ===== ЯНДЕКС =====
-User-agent: Yandex
-Allow: /
-Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content
-Sitemap: https://stylevishivka.ru/sitemap.xml
-
-# ===== GOOGLE =====
-User-agent: Googlebot
-Allow: /
-
-User-agent: Googlebot-Image
-Allow: /
-
-# ===== SITEMAP =====
-Sitemap: https://stylevishivka.ru/sitemap.xml
-
-# ===== ХОСТ =====
-Host: stylevishivka.ru
