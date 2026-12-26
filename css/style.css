@@ -2115,3 +2115,48 @@ main,
     color: #168BC5;
     background: linear-gradient(145deg, #FFFFFF, #FCE1EF);
 }
+
+
+/* Homepage trust signals */
+.hero-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 720px;
+    margin: 22px 0 18px;
+}
+.hero-trust-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(9, 49, 141, .12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .78);
+    color: var(--color-text);
+    text-decoration: none;
+}
+.hero-trust-item strong {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+.hero-trust-item span {
+    margin-top: 4px;
+    color: var(--color-text-secondary);
+    font-size: .82rem;
+    line-height: 1.35;
+}
+.hero-trust-reviews:hover,
+.hero-trust-reviews:focus-visible {
+    border-color: rgba(245, 154, 204, .75);
+    background: rgba(245, 154, 204, .10);
+    outline: none;
+}
+@media (max-width: 520px) {
+    .hero-trust { gap: 7px; margin: 18px 0 14px; }
+    .hero-trust-item { padding: 10px 8px; border-radius: 9px; }
+    .hero-trust-item strong { font-size: 1rem; }
+    .hero-trust-item span { font-size: .72rem; }
+}
