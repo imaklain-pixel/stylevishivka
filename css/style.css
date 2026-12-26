@@ -2064,14 +2064,19 @@ main,
 
 .what-i-create-links .what-price {
     margin-left: auto;
-    color: #F59ACC;
-    font-size: .82rem;
-    font-weight: 700;
+    color: #09318D;
+    background: rgba(9, 49, 141, 0.07);
+    border: 1px solid rgba(9, 49, 141, 0.18);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: .95rem;
+    font-weight: 800;
+    line-height: 1.35;
     white-space: nowrap;
 }
 .what-i-create-links .what-arrow { margin-left: 2px; }
 @media (max-width: 520px) {
-    .what-i-create-links .what-price { font-size: .76rem; }
+    .what-i-create-links .what-price { font-size: .88rem; padding: 3px 6px; }
 }
 
 
