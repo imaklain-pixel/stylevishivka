@@ -2117,36 +2117,45 @@ main,
 }
 
 
-/* Homepage trust signals */
+/* Homepage trust signals — flat row matching the existing hero badges */
 .hero-trust {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 720px;
-    margin: 22px 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+    max-width: 800px;
+    margin: 0 auto var(--space-lg);
 }
 .hero-trust-item {
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
+    gap: 5px;
     min-width: 0;
-    padding: 12px 14px;
-    border: 1px solid rgba(9, 49, 141, .12);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .78);
-    color: var(--color-text);
+    padding: 6px 18px;
+    border: 1px solid rgba(9, 49, 141, .08);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, .6);
+    color: var(--color-text-secondary);
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.4;
     text-decoration: none;
 }
 .hero-trust-item strong {
     color: var(--color-primary);
-    font-size: 1.25rem;
-    line-height: 1.25;
+    font-size: .9rem;
+    line-height: inherit;
+    font-weight: 700;
 }
 .hero-trust-item span {
-    margin-top: 4px;
-    color: var(--color-text-secondary);
-    font-size: .82rem;
-    line-height: 1.35;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
 }
 .hero-trust-reviews:hover,
 .hero-trust-reviews:focus-visible {
@@ -2155,8 +2164,7 @@ main,
     outline: none;
 }
 @media (max-width: 520px) {
-    .hero-trust { gap: 7px; margin: 18px 0 14px; }
-    .hero-trust-item { padding: 10px 8px; border-radius: 9px; }
-    .hero-trust-item strong { font-size: 1rem; }
-    .hero-trust-item span { font-size: .72rem; }
+    .hero-trust { gap: 7px; margin: 0 auto 14px; }
+    .hero-trust-item { padding: 6px 10px; font-size: .72rem; }
+    .hero-trust-item strong { font-size: .78rem; }
 }
