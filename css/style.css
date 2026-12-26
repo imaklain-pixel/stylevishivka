@@ -2168,3 +2168,118 @@ main,
     .hero-trust-item { padding: 6px 10px; font-size: .72rem; }
     .hero-trust-item strong { font-size: .78rem; }
 }
+
+
+/* ===== ЖИВЫЕ БЕЙДЖИ ПЕРВОГО ЭКРАНА: ПЛАВНОЕ ПОЯВЛЕНИЕ И МЯГКАЯ РЕАКЦИЯ ===== */
+@keyframes heroBadgeArrive {
+    from { opacity: 0; transform: translateY(12px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-badges .hero-badge,
+.hero-trust .hero-trust-item {
+    position: relative;
+    animation: heroBadgeArrive .62s cubic-bezier(.2,.75,.25,1) both;
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background-color .24s ease;
+    will-change: transform;
+}
+.hero-badges .hero-badge {
+    padding: 8px 17px;
+    border: 1px solid rgba(9,49,141,.13);
+    background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(239,249,255,.92));
+    box-shadow: 0 3px 10px rgba(9,49,141,.07), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hero-badges .hero-badge:nth-child(1) { animation-delay: .08s; }
+.hero-badges .hero-badge:nth-child(2) { animation-delay: .17s; }
+.hero-badges .hero-badge:nth-child(3) { animation-delay: .26s; }
+.hero-badges .hero-badge:nth-child(4) { animation-delay: .35s; }
+.hero-badges .hero-badge.gold {
+    background: linear-gradient(135deg, #fff, #fff2f8);
+    border-color: rgba(245,154,204,.42);
+}
+.hero-badges .hero-badge.purple {
+    background: linear-gradient(135deg, #fff, #f3f5ff);
+    border-color: rgba(9,49,141,.2);
+}
+.hero-badges .hero-badge.pink {
+    background: linear-gradient(135deg, #fff, #fff0f7);
+    border-color: rgba(245,154,204,.38);
+}
+@media (hover: hover) and (pointer: fine) {
+    .hero-badges .hero-badge:hover,
+    .hero-trust .hero-trust-item:hover {
+        transform: translateY(-4px) scale(1.025);
+        border-color: rgba(9,49,141,.34);
+        background-color: #fff;
+        box-shadow: 0 9px 22px rgba(9,49,141,.12), 0 0 0 3px rgba(73,188,235,.08);
+    }
+}
+.hero-trust .hero-trust-item {
+    padding: 8px 16px;
+    border-color: rgba(9,49,141,.14);
+    background: linear-gradient(135deg, #fff 0%, #f5fbff 100%);
+    box-shadow: 0 3px 10px rgba(9,49,141,.06);
+}
+.hero-trust .hero-trust-item:nth-child(1) { animation-delay: .43s; }
+.hero-trust .hero-trust-item:nth-child(2) { animation-delay: .52s; }
+.hero-trust .hero-trust-item:nth-child(3) { animation-delay: .61s; }
+.hero-trust .hero-trust-item::before {
+    content: "✦";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border-radius: 50%;
+    color: #168BC5;
+    background: rgba(73,188,235,.13);
+    font-size: .72rem;
+    line-height: 1;
+}
+.hero-trust .hero-trust-item:nth-child(2)::before,
+.hero-trust .hero-trust-reviews::before {
+    color: #D65B9D;
+    background: rgba(245,154,204,.2);
+}
+.hero-trust .hero-trust-item strong {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.hero-trust .hero-trust-item:nth-child(1) strong,
+.hero-trust .hero-trust-item:nth-child(2) strong {
+    background: linear-gradient(110deg, #09318D, #168BC5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-trust .hero-trust-reviews {
+    border-color: rgba(245,154,204,.42);
+    background: linear-gradient(135deg, #fff 0%, #fff5fa 100%);
+}
+.hero-trust .hero-trust-reviews strong {
+    color: #B74382;
+    -webkit-text-fill-color: #B74382;
+}
+.hero-trust .hero-trust-reviews:hover,
+.hero-trust .hero-trust-reviews:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(214,91,157,.14);
+}
+.hero-badges .hero-badge:active,
+.hero-trust .hero-trust-item:active {
+    transform: scale(.97);
+}
+@media (max-width: 520px) {
+    .hero-badges { gap: 7px; }
+    .hero-badges .hero-badge { padding: 7px 11px; font-size: .74rem; }
+    .hero-trust .hero-trust-item { padding: 7px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-badges .hero-badge,
+    .hero-trust .hero-trust-item {
+        animation: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+}
