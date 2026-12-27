@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
     /* ===== УНИВЕРСАЛЬНАЯ ОТРИСОВКА ГАЛЕРЕИ ===== */
     function renderGallery(containerId, images, alt, caption) {
         var container = document.getElementById(containerId);
-        if (!container) return;
+        if (!container || container.querySelector('.gallery-item')) return;
 
         images.forEach(function(src, index) {
             if (!src) return;
