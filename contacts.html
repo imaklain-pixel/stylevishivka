@@ -28,8 +28,27 @@
       "@id": "https://stylevishivka.ru/#business",
       "name": "Вышивка Стиль",
       "url": "https://stylevishivka.ru/",
-      "image": "assets/images/vyshivka-stil-logo.png",
-      "description": "Машинная вышивка логотипов на одежде, изготовление шевронов и нашивок. Москва и Московская область.",
+      "image": "https://stylevishivka.ru/assets/images/vyshivka-stil-logo.png",
+      "logo": "https://stylevishivka.ru/assets/images/vyshivka-stil-logo.png",
+      "description": "Машинная вышивка на заказ в Москве и Московской области: вышивка логотипов на одежде, изготовление шевронов и нашивок, вышивка на кепках. Принимаю заказы от одной штуки, помогаю с подготовкой макета и лично контролирую качество работы.",
+      "priceRange": "200–2000 ₽",
+      "currenciesAccepted": "RUB",
+      "knowsAbout": [
+        "Машинная вышивка",
+        "Вышивка логотипов на одежде",
+        "Изготовление шевронов и нашивок",
+        "Вышивка на кепках"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Москва"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Московская область"
+        }
+      ],
       "telephone": "+79014030785",
       "email": "svysivka@gmail.com",
       "address": {
@@ -41,14 +60,22 @@
         "addressCountry": "RU"
       },
       "openingHours": "Mo-Fr 09:00-18:00",
-      "areaServed": [
-        { "@type": "City", "name": "Москва" },
-        { "@type": "AdministrativeArea", "name": "Московская область" }
-      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 55.810660,
-        "longitude": 37.410400
+        "latitude": 55.81066,
+        "longitude": 37.4104
       },
       "hasMap": "https://yandex.ru/maps/org/vyshivka_stil/22709636031/",
       "contactPoint": {
