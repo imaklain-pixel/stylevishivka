@@ -1,4 +1,4 @@
-# robots.txt — Вышивка Стиль
+# robots.txt — Мануфактура Вышивки
 # https://stylevishivka.ru/
 
 User-agent: *
