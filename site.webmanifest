@@ -1,15 +1,10 @@
 {
-  "name": "Мануфактура Вышивки",
-  "short_name": "Мануфактура Вышивки",
+  "name": "Вышивка Стиль",
+  "short_name": "Вышивка Стиль",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-512x512.png",
-      "sizes": "512x512",
+      "src": "/favicon.ico",
+      "sizes": "32x32",
       "type": "image/png"
     }
   ],
