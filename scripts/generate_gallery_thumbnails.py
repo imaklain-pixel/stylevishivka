@@ -12,7 +12,7 @@ THUMB_DIR = IMAGE_DIR / "thumbs"
 THUMB_DIR.mkdir(parents=True, exist_ok=True)
 
 html = HTML.read_text(encoding="utf-8")
-pattern = re.compile(r'(<div class="gallery-item">\\s*<img\\s+src=")assets/images/([^"]+)(")')
+pattern = re.compile(r'(<div class="gallery-item">\s*<img\s+src=")assets/images/([^"]+)(")')
 seen = set()
 
 def make_name(filename: str) -> str:
