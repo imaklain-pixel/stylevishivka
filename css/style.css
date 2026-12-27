@@ -1721,7 +1721,8 @@ img { max-width: 100%; display: block; }
     justify-content: center;
     margin-bottom: 10px;
 }
-.footer-logo img { height: 90px; width: auto; }
+.footer-logo img,
+.footer > img { height: 130px !important; width: auto !important; max-width: min(100%, 360px); object-fit: contain; }
 .footer-divider {
     width: 60px;
     height: 3px;
@@ -1828,7 +1829,8 @@ img { max-width: 100%; display: block; }
     .blog-article-title { font-size: 1.4rem; }
     .blog-article-wrapper { padding: var(--space-lg); }
     .blog-article-header { flex-direction: column; align-items: flex-start; }
-    .footer-logo img { height: 70px; }
+    .footer-logo img,
+    .footer > img { height: 110px !important; max-width: min(100%, 320px); }
 }
 
 @media (min-width: 600px) { .floating-messengers .msg-btn .label { display: inline; } }
