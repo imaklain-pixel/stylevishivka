@@ -40,6 +40,9 @@ def replace(match):
 
 updated, count = pattern.subn(replace, html)
 if count == 0:
+    if "assets/images/thumbs/" in html:
+        print("All portfolio gallery images already use thumbnails; nothing to generate.")
+        raise SystemExit(0)
     raise SystemExit("No portfolio gallery images matched; refusing to change the page.")
 HTML.write_text(updated, encoding="utf-8")
 print(f"Generated {len(seen)} thumbnails; updated {count} gallery image references.")
