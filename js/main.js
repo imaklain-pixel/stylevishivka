@@ -5,9 +5,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     'use strict';
 
-    var WORKER_URL = 'https://solitary-star-55d0.imaklain.workers.dev';
-    window.WORKER_URL = WORKER_URL;
-
     /* ===== CSRF-ТОКЕН ===== */
     function generateCSRFToken() {
         var token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
@@ -242,123 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    /* ===== ОТПРАВКА В TELEGRAM (через Worker) ===== */
-    window.sendToTelegram = function(text) {
-        if (!canSubmit()) return false;
-
-        /* Отправляем запрос в фоне: интерфейс не ждёт ответа Worker. */
-        fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: text })
-        }).catch(function(err) {
-            console.error('Ошибка фоновой отправки заявки:', err);
-        });
-
-        return true;
-    };
-
-    /* ===== ФОРМА ЗАЯВКИ ===== */
-    var orderForm = document.getElementById('orderForm');
-    var orderPhone = document.getElementById('orderPhone');
-    var orderSuccess = document.getElementById('orderSuccess');
-
-    /* Маска российского номера: принимает ввод с 9, 8 или 7 */
-    if (orderPhone) {
-        orderPhone.addEventListener('input', function() {
-            var digits = this.value.replace(/\D/g, '');
-            if (!digits) {
-                this.value = '';
-                return;
-            }
-
-            if (digits.charAt(0) === '8') {
-                digits = '7' + digits.slice(1);
-            } else if (digits.charAt(0) === '9') {
-                digits = '7' + digits;
-            } else if (digits.charAt(0) !== '7') {
-                digits = '';
-            }
-
-            digits = digits.slice(0, 11);
-            var local = digits.slice(1);
-            var formatted = digits ? '+7' : '';
-            if (local.length > 0) formatted += ' (' + local.slice(0, 3);
-            if (local.length >= 3) formatted += ')';
-            if (local.length > 3) formatted += ' ' + local.slice(3, 6);
-            if (local.length > 6) formatted += '-' + local.slice(6, 8);
-            if (local.length > 8) formatted += '-' + local.slice(8, 10);
-            this.value = formatted;
-        });
-    }
-
-    if (orderForm) {
-        orderForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            /* CSRF */
-            var csrfToken = document.getElementById('orderCsrf').value;
-            var storedToken = sessionStorage.getItem('csrfToken');
-            if (!storedToken || csrfToken !== storedToken) {
-                alert('⚠️ Ошибка безопасности. Обновите страницу.');
-                return;
-            }
-
-            /* Согласие на ПД */
-            if (!document.getElementById('orderConsent').checked) {
-                alert('⚠️ Необходимо дать согласие на обработку персональных данных.');
-                return;
-            }
-
-            /* Телефон */
-            var phone = orderPhone.value.trim();
-            if (!validatePhone(phone)) {
-                alert('⚠️ Введите корректный номер телефона.');
-                return;
-            }
-
-            /* Сообщение */
-            var message = sanitizeInput(document.getElementById('orderMessage').value.trim());
-            if (!message) {
-                alert('⚠️ Опишите, что нужно сделать.');
-                return;
-            }
-
-            var type = sanitizeInput(document.getElementById('orderType').value);
-
-            /* Результат барабана (если крутили) */
-            var wheelResultText = '❌ Не крутил барабан';
-            if (window.lastWheelResult) {
-                wheelResultText = window.lastWheelResult;
-                if (window.lastWheelPrize && window.lastWheelPrize.value > 0) {
-                    wheelResultText = '✅ ВЫИГРЫШ: ' + window.lastWheelPrize.value + '% скидка';
-                }
-            }
-
-            var text =
-                '📩 *НОВАЯ ЗАЯВКА НА УСЛУГУ!*\n\n' +
-                '📱 *Телефон:* ' + escapeMarkdown(phone) + '\n' +
-                '📂 *Тип услуги:* ' + escapeMarkdown(type) + '\n' +
-                '💬 *Описание:* ' + escapeMarkdown(message) + '\n' +
-                '🎰 *Результат барабана:* ' + escapeMarkdown(wheelResultText) + '\n' +
-                '📋 *Согласие на ПД:* ✅ Да\n' +
-                '🕐 *Время:* ' + new Date().toLocaleString('ru-RU');
-
-            if (!sendToTelegram(text)) return;
-
-            /* Показываем подтверждение сразу, не ожидая ответа Worker. */
-            orderForm.style.display = 'none';
-            orderSuccess.style.display = 'block';
-
-            setTimeout(function() {
-                orderForm.style.display = 'block';
-                orderSuccess.style.display = 'none';
-                orderForm.reset();
-                addCSRFTokenToForms();
-                closeModal('orderModal');
-            }, 3000);
-        });
-    }
+    /* Заявки принимаются через встроенную Яндекс Форму. */
 
     /* ===== АКТИВНАЯ ССЫЛКА В МЕНЮ ===== */
     var currentPage = document.body.dataset.page;
