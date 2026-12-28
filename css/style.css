@@ -2418,3 +2418,13 @@ body:not(:has(footer))::after {
     font-weight: 500;
     text-align: center;
 }
+
+.yandex-reviews-head .page-title::after {
+    content: "Вышивка — стиль жизни";
+    display: block;
+    margin-top: 5px;
+    color: #687386;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
