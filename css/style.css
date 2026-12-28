@@ -1057,7 +1057,7 @@ img { max-width: 100%; display: block; }
     -webkit-backdrop-filter: var(--blur-bg);
     border-radius: var(--radius-lg);
     padding: var(--space-xl);
-    max-width: 520px;
+    max-width: 760px;
     width: 100%;
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: var(--shadow-xl);
@@ -2290,4 +2290,12 @@ main,
         transition: none !important;
         will-change: auto;
     }
+}
+
+
+/* Встроенная форма Яндекса */
+.yandex-form-wrap { width: 100%; min-width: 0; }
+.yandex-form-embed { display: block; width: 100%; max-width: 100%; min-height: 650px; border: 0; background: transparent; }
+@media (max-width: 600px) {
+    .yandex-form-embed { min-height: 700px; }
 }
