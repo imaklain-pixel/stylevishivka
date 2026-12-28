@@ -88,17 +88,26 @@ img { max-width: 100%; display: block; }
 .logo img { height: 55px; width: auto; object-fit: contain; }
 .logo-brand-lockup {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1px;
+    justify-content: center;
+    gap: 2px;
+    min-width: max-content;
     line-height: 1.15;
 }
+.logo-brand-lockup .logo-gradient {
+    display: block;
+    white-space: nowrap;
+}
 .logo-tagline {
-    color: var(--color-text-muted, #687386);
+    display: block;
+    color: #687386;
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     line-height: 1.2;
+    white-space: nowrap;
 }
 .logo-gradient {
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
