@@ -2299,3 +2299,52 @@ main,
 @media (max-width: 600px) {
     .yandex-form-embed { min-height: 700px; }
 }
+
+
+/* Компактное всплывающее окно заявки с Яндекс Формой */
+#orderModal {
+    padding: 12px;
+}
+#orderModal .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+}
+#orderModal .modal-title,
+#orderModal .modal-subtitle {
+    padding-right: 34px;
+}
+#orderModal .yandex-form-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+#orderModal .yandex-form-embed {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 620px;
+    min-height: 0;
+    border: 0;
+}
+@media (max-width: 600px) {
+    #orderModal {
+        padding: 10px;
+    }
+    #orderModal .modal {
+        width: 100%;
+        max-width: 560px;
+        max-height: 85vh;
+        max-height: 85dvh;
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+    #orderModal .yandex-form-embed {
+        height: 620px;
+    }
+}
